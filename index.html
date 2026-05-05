@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiroFish v2 - 社会行为推演引擎</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- 音效控制 -->
+    <div class="audio-control">
+        <button id="audioToggle" class="audio-btn" title="切换音效">
+            <span class="audio-icon">🔊</span>
+        </button>
+        <div class="volume-slider">
+            <input type="range" id="volumeSlider" min="0" max="100" value="70">
+        </div>
+    </div>
+
+    <div class="app-container">
+        <!-- 头部 -->
+        <header class="app-header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 48 48" width="48" height="48">
+                        <defs>
+                            <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#3b82f6"/>
+                                <stop offset="100%" style="stop-color:#8b5cf6"/>
+                            </linearGradient>
+                        </defs>
+                        <circle cx="24" cy="24" r="22" fill="url(#logoGrad)" opacity="0.2"/>
+                        <path d="M14 24 Q24 12 34 24 Q24 36 14 24" fill="url(#logoGrad)" opacity="0.9"/>
+                        <circle cx="30" cy="21" r="3" fill="white"/>
+                        <path d="M14 24 Q24 16 34 24" fill="none" stroke="url(#logoGrad)" stroke-width="2"/>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <h1>MiroFish v2</h1>
+                    <p class="subtitle">社会行为推演引擎 · 基于社会学与心理学理论</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- 理论框架说明 -->
+        <section class="theory-banner">
+            <div class="theory-content">
+                <h3>推演理论基础</h3>
+                <div class="theory-tags">
+                    <span class="theory-tag" data-theory="spiral">沉默的螺旋</span>
+                    <span class="theory-tag" data-theory="polarization">群体极化</span>
+                    <span class="theory-tag" data-theory="agenda">议程设置</span>
+                    <span class="theory-tag" data-theory="cascade">信息级联</span>
+                    <span class="theory-tag" data-theory="identity">社会认同</span>
+                    <span class="theory-tag" data-theory="dissonance">认知失调</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 主内容 -->
+        <main class="main-content">
+            <!-- 步骤指示器 -->
+            <div class="steps-indicator">
+                <div class="step active" data-step="1">
+                    <div class="step-number">1</div>
+                    <div class="step-label">事件输入</div>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step" data-step="2">
+                    <div class="step-number">2</div>
+                    <div class="step-label">情境分析</div>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step" data-step="3">
+                    <div class="step-number">3</div>
+                    <div class="step-label">理论推演</div>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step" data-step="4">
+                    <div class="step-number">4</div>
+                    <div class="step-label">深度解析</div>
+                </div>
+            </div>
+
+            <!-- 步骤 1: 事件输入 -->
+            <section id="step1" class="step-section active">
+                <div class="section-header">
+                    <h2>📡 事件输入</h2>
+                    <p>输入社会事件、新闻或情境，系统将基于社会学理论进行分析</p>
+                </div>
+
+                <div class="input-area">
+                    <div class="input-tabs">
+                        <button class="tab-btn active" data-tab="text">自由输入</button>
+                        <button class="tab-btn" data-tab="preset">预设场景</button>
+                        <button class="tab-btn" data-tab="news">实时新闻</button>
+                    </div>
+
+                    <div class="tab-content active" id="textTab">
+                        <textarea id="eventInput" placeholder="描述一个社会事件或情境...&#10;&#10;示例：某知名品牌被曝使用劣质原料，消费者在社交媒体发起抵制行动，多家媒体跟进报道..."></textarea>
+                        <div class="input-hints">
+                            <span class="hint">💡 包含：事件主体、行为、影响范围、时间因素</span>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="presetTab">
+                        <div class="preset-grid">
+                            <div class="preset-card" data-preset="consumer">
+                                <div class="preset-icon">🛒</div>
+                                <h3>消费者维权</h3>
+                                <p>产品质量问题引发的群体行动</p>
+                                <div class="preset-theory">群体极化 · 社会认同</div>
+                            </div>
+                            <div class="preset-card" data-preset="media">
+                                <div class="preset-icon">📺</div>
+                                <h3>媒体事件</h3>
+                                <p>新闻报道引发的公众反应</p>
+                                <div class="preset-theory">议程设置 · 沉默的螺旋</div>
+                            </div>
+                            <div class="preset-card" data-preset="policy">
+                                <div class="preset-icon">🏛️</div>
+                                <h3>政策变化</h3>
+                                <p>新规出台引发的社会讨论</p>
+                                <div class="preset-theory">认知失调 · 信息级联</div>
+                            </div>
+                            <div class="preset-card" data-preset="tech">
+                                <div class="preset-icon">💻</div>
+                                <h3>科技争议</h3>
+                                <p>技术应用引发的伦理讨论</p>
+                                <div class="preset-theory">群体极化 · 认知失调</div>
+                            </div>
+                            <div class="preset-card" data-preset="celebrity">
+                                <div class="preset-icon">⭐</div>
+                                <h3>名人事件</h3>
+                                <p>公众人物引发的社会关注</p>
+                                <div class="preset-theory">社会认同 · 议程设置</div>
+                            </div>
+                            <div class="preset-card" data-preset="environment">
+                                <div class="preset-icon">🌍</div>
+                                <h3>环境议题</h3>
+                                <p>环保行动与公众参与</p>
+                                <div class="preset-theory">信息级联 · 社会认同</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="newsTab">
+                        <div class="news-search">
+                            <input type="text" id="newsSearch" placeholder="搜索新闻关键词...">
+                            <button id="searchNews" class="btn-secondary">搜索</button>
+                        </div>
+                        <div class="news-results" id="newsResults">
+                            <p class="news-hint">输入关键词搜索最新新闻，或使用免费新闻 API 获取实时数据</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 事件参数 -->
+                <div class="event-params">
+                    <h3>事件参数</h3>
+                    <div class="params-grid">
+                        <div class="param-group">
+                            <label>事件类型</label>
+                            <select id="eventType">
+                                <option value="consumer">消费者事件</option>
+                                <option value="social">社会运动</option>
+                                <option value="media">媒体事件</option>
+                                <option value="policy">政策变化</option>
+                                <option value="tech">科技争议</option>
+                                <option value="other">其他</option>
+                            </select>
+                        </div>
+                        <div class="param-group">
+                            <label>影响范围</label>
+                            <select id="impactScope">
+                                <option value="local">本地</option>
+                                <option value="regional">区域</option>
+                                <option value="national" selected>全国</option>
+                                <option value="global">全球</option>
+                            </select>
+                        </div>
+                        <div class="param-group">
+                            <label>时间跨度</label>
+                            <select id="timeSpan">
+                                <option value="1">1天</option>
+                                <option value="7" selected>7天</option>
+                                <option value="14">14天</option>
+                                <option value="30">30天</option>
+                            </select>
+                        </div>
+                        <div class="param-group">
+                            <label>情感基调</label>
+                            <select id="emotionalTone">
+                                <option value="neutral">中性</option>
+                                <option value="negative">负面</option>
+                                <option value="positive">正面</option>
+                                <option value="mixed">复杂</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-bar">
+                    <button id="startAnalysis" class="btn-primary">
+                        <span class="btn-icon">🔬</span>
+                        开始情境分析
+                    </button>
+                </div>
+            </section>
+
+            <!-- 步骤 2: 情境分析 -->
+            <section id="step2" class="step-section">
+                <div class="section-header">
+                    <h2>🔍 情境分析</h2>
+                    <p>识别关键要素、利益相关者和情境特征</p>
+                </div>
+
+                <div class="analysis-container">
+                    <!-- 事件解构 -->
+                    <div class="analysis-card">
+                        <h3>事件解构</h3>
+                        <div id="eventDecomposition" class="decomposition-content">
+                            <!-- 动态生成 -->
+                        </div>
+                    </div>
+
+                    <!-- 利益相关者 -->
+                    <div class="analysis-card">
+                        <h3>利益相关者</h3>
+                        <div id="stakeholders" class="stakeholders-grid">
+                            <!-- 动态生成 -->
+                        </div>
+                    </div>
+
+                    <!-- 情境特征 -->
+                    <div class="analysis-card">
+                        <h3>情境特征</h3>
+                        <div id="contextFeatures" class="features-list">
+                            <!-- 动态生成 -->
+                        </div>
+                    </div>
+
+                    <!-- 理论适用性 -->
+                    <div class="analysis-card">
+                        <h3>适用理论</h3>
+                        <div id="applicableTheories" class="theories-list">
+                            <!-- 动态生成 -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-bar">
+                    <button id="backToStep1" class="btn-secondary">返回修改</button>
+                    <button id="startSimulation" class="btn-primary">
+                        <span class="btn-icon">🚀</span>
+                        开始理论推演
+                    </button>
+                </div>
+            </section>
+
+            <!-- 步骤 3: 理论推演 -->
+            <section id="step3" class="step-section">
+                <div class="section-header">
+                    <h2>⚡ 理论推演</h2>
+                    <p>基于社会学/心理学理论进行多轮模拟推演</p>
+                </div>
+
+                <div class="simulation-container">
+                    <!-- 推演控制 -->
+                    <div class="sim-controls">
+                        <div class="sim-status">
+                            <span class="status-dot"></span>
+                            <span class="status-text">推演中</span>
+                        </div>
+                        <div class="sim-buttons">
+                            <button id="pauseSim" class="sim-btn" title="暂停">⏸</button>
+                            <button id="speedUp" class="sim-btn" title="加速">1x</button>
+                            <button id="resetSim" class="sim-btn" title="重置">⟲</button>
+                        </div>
+                    </div>
+
+                    <!-- 推演时间线 -->
+                    <div class="timeline-section">
+                        <div class="timeline-track">
+                            <div class="timeline-progress" id="timelineProgress"></div>
+                        </div>
+                        <div class="timeline-labels">
+                            <span>Day 1</span>
+                            <span id="timelineMid">Day 3</span>
+                            <span id="timelineEnd">Day 7</span>
+                        </div>
+                    </div>
+
+                    <!-- 理论应用面板 -->
+                    <div class="theory-panels" id="theoryPanels">
+                        <!-- 动态生成理论应用过程 -->
+                    </div>
+
+                    <!-- 指标仪表盘 -->
+                    <div class="metrics-dashboard">
+                        <div class="metric-card">
+                            <div class="metric-icon">📊</div>
+                            <div class="metric-info">
+                                <div class="metric-value" id="publicOpinion">50%</div>
+                                <div class="metric-label">公众关注度</div>
+                            </div>
+                            <div class="metric-trend up" id="opinionTrend">↑ 0%</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon">🔄</div>
+                            <div class="metric-info">
+                                <div class="metric-value" id="polarization">30%</div>
+                                <div class="metric-label">群体极化度</div>
+                            </div>
+                            <div class="metric-trend" id="polarizationTrend">→ 0%</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon">🤐</div>
+                            <div class="metric-info">
+                                <div class="metric-value" id="silenceEffect">20%</div>
+                                <div class="metric-label">沉默螺旋效应</div>
+                            </div>
+                            <div class="metric-trend" id="silenceTrend">→ 0%</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon">🌊</div>
+                            <div class="metric-info">
+                                <div class="metric-value" id="cascadeStrength">40%</div>
+                                <div class="metric-label">信息级联强度</div>
+                            </div>
+                            <div class="metric-trend" id="cascadeTrend">→ 0%</div>
+                        </div>
+                    </div>
+
+                    <!-- 推演日志 -->
+                    <div class="simulation-log">
+                        <h3>推演日志</h3>
+                        <div id="simLog" class="log-content">
+                            <!-- 动态生成 -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-bar">
+                    <button id="backToStep2" class="btn-secondary">返回调整</button>
+                    <button id="viewDeepAnalysis" class="btn-primary">
+                        <span class="btn-icon">🔬</span>
+                        查看深度解析
+                    </button>
+                </div>
+            </section>
+
+            <!-- 步骤 4: 深度解析 -->
+            <section id="step4" class="step-section">
+                <div class="section-header">
+                    <h2>🔬 深度解析</h2>
+                    <p>基于理论框架的完整因果链分析与预测</p>
+                </div>
+
+                <div class="deep-analysis-container">
+                    <!-- 预测结论 -->
+                    <div class="verdict-section">
+                        <h3>预测结论</h3>
+                        <div class="verdict-card" id="verdictCard">
+                            <!-- 动态生成 -->
+                        </div>
+                        <div class="confidence-meter">
+                            <label>预测置信度</label>
+                            <div class="meter-bar">
+                                <div class="meter-fill" id="confidenceFill"></div>
+                            </div>
+                            <span class="confidence-value" id="confidenceValue">0%</span>
+                        </div>
+                    </div>
+
+                    <!-- 理论分析链 -->
+                    <div class="theory-chain-section">
+                        <h3>理论分析链</h3>
+                        <div id="theoryChain" class="chain-container">
+                            <!-- 动态生成 -->
+                        </div>
+                    </div>
+
+                    <!-- 因果关系图 -->
+                    <div class="causal-section">
+                        <h3>因果关系图</h3>
+                        <div class="causal-graph-container">
+                            <canvas id="causalGraph" width="800" height="400"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- 群体行为预测 -->
+                    <div class="behavior-prediction">
+                        <h3>群体行为预测</h3>
+                        <div id="behaviorPrediction" class="prediction-grid">
+                            <!-- 动态生成 -->
+                        </div>
+                    </div>
+
+                    <!-- 关键转折点 -->
+                    <div class="turning-points">
+                        <h3>关键转折点</h3>
+                        <div id="turningPoints" class="points-list">
+                            <!-- 动态生成 -->
+                        </div>
+                    </div>
+
+                    <!-- 情景分析 -->
+                    <div class="scenarios-section">
+                        <h3>情景分析</h3>
+                        <div id="scenarios" class="scenarios-grid">
+                            <!-- 动态生成 -->
+                        </div>
+                    </div>
+
+                    <!-- 理论引用 -->
+                    <div class="references-section">
+                        <h3>理论引用</h3>
+                        <div id="references" class="references-list">
+                            <!-- 动态生成 -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-bar">
+                    <button id="backToStep3" class="btn-secondary">返回推演</button>
+                    <button id="exportReport" class="btn-primary">
+                        <span class="btn-icon">📥</span>
+                        导出完整报告
+                    </button>
+                    <button id="newAnalysis" class="btn-accent">
+                        <span class="btn-icon">🔄</span>
+                        新分析
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- 底部 -->
+        <footer class="app-footer">
+            <p>MiroFish v2 · 基于社会学与心理学理论的社会行为推演引擎</p>
+            <p class="footer-theories">理论基础：沉默的螺旋 · 群体极化 · 议程设置 · 信息级联 · 社会认同 · 认知失调</p>
+        </footer>
+    </div>
+
+    <!-- 加载动画 -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p class="loading-text" id="loadingText">正在处理...</p>
+            <div class="loading-progress">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <div class="loading-detail" id="loadingDetail"></div>
+        </div>
+    </div>
+
+    <!-- 理论说明弹窗 -->
+    <div class="modal-overlay" id="theoryModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeModal">✕</button>
+            <h3 id="modalTitle">理论说明</h3>
+            <div id="modalBody" class="modal-body">
+                <!-- 动态生成 -->
+            </div>
+        </div>
+    </div>
+
+    <script src="theories.js"></script>
+    <script src="analyzer.js"></script>
+    <script src="simulator.js"></script>
+    <script src="audio.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
